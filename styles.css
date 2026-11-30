@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* =====================================================================
+   TeamFlow – Neon Glass theme
+   Dark neon is the default. [data-theme=light] is a soft light version.
+   ===================================================================== */
+:root{
+  color-scheme:dark;
+  --bg:#04051a; --ink:#ffffff; --mute:#a9aadf; --line:rgba(139,112,255,.30);
+  --pri:#7c3aed; --pri2:#a855f7; --side:rgba(6,8,34,.90);
+  --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444;
+  --hi:rgba(168,85,247,.22); --hit:#e0b8ff;
+  --mid:rgba(59,130,246,.22); --midt:#8bbcff;
+  --lo:rgba(34,197,94,.20); --lot:#7ef0a8;
+  --c1:#8b3dff; --c2:#2f7bff; --c3:#fbbf24; --track:#18267a; --inner:#0d1046;
+  --card-bg:linear-gradient(160deg,rgba(28,26,98,.72),rgba(10,12,52,.74));
+  --card-bd:rgba(139,92,246,.55);
+  --card-sh:0 0 24px rgba(124,58,237,.28),inset 0 0 22px rgba(99,102,241,.08);
+  --field:rgba(255,255,255,.06); --soft:rgba(255,255,255,.05);
+  --topbg:rgba(4,5,26,.45); --modal:#10134a; --r:20px;
+}
+[data-theme=light]{
+  color-scheme:light;
+  --bg:#eeebff; --ink:#16163a; --mute:#6b6b8d; --line:rgba(91,63,224,.20);
+  --hi:#f3e8ff; --hit:#9333ea; --mid:#e0ecff; --midt:#2563eb; --lo:#e2f8ec; --lot:#16a34a;
+  --track:#dfe3ff; --inner:#ffffff;
+  --card-bg:rgba(255,255,255,.86); --card-bd:rgba(124,58,237,.25);
+  --card-sh:0 8px 26px rgba(91,63,224,.12);
+  --field:#ffffff; --soft:rgba(91,63,224,.06); --topbg:rgba(238,235,255,.7); --modal:#ffffff;
+}
+
+/* ---------- base ---------- */
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{
+  margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);font-size:14px;min-height:100vh;
+  background-color:#04051a;
+  background-image:
+    linear-gradient(115deg,transparent 52%,rgba(120,150,255,.16) 60%,transparent 68%),
+    radial-gradient(1100px 650px at 100% 0%,rgba(59,130,246,.55),transparent 62%),
+    radial-gradient(900px 600px at 88% 62%,rgba(168,85,247,.48),transparent 66%),
+    radial-gradient(700px 520px at 58% 105%,rgba(99,52,255,.42),transparent 70%),
+    radial-gradient(600px 500px at 22% 25%,rgba(34,30,120,.55),transparent 70%),
+    linear-gradient(160deg,#050620,#0a0b3a 60%,#120a3d);
+  background-attachment:fixed;
+}
+[data-theme=light] body{background-image:linear-gradient(160deg,#f6f3ff,#e4e9ff 55%,#f1e6ff);background-color:#eeebff}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--pri2);outline-offset:2px}
+.ic{flex:none;display:block}
+select option{background:#12154a;color:#fff}
+[data-theme=light] select option{background:#fff;color:#16163a}
+::placeholder{color:var(--mute);opacity:.8}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:rgba(139,112,255,.35);border-radius:9px}
+
+/* ---------- layout shell ---------- */
+.shell{display:grid;grid-template-columns:272px 1fr;min-height:100vh}
+.side{
+  background:var(--side);color:#fff;padding:20px 16px;display:flex;flex-direction:column;gap:6px;
+  position:sticky;top:0;height:100vh;backdrop-filter:blur(16px);
+  border-right:1px solid rgba(168,85,247,.55);box-shadow:0 0 26px rgba(124,58,237,.35);
+}
+.logo{display:flex;gap:14px;align-items:center;font-weight:700;font-size:26px;padding:4px 8px 18px;letter-spacing:-.3px}
+.logo i{
+  width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#5b2bff,#a855f7);
+  display:grid;place-items:center;font-style:normal;font-weight:800;font-size:28px;color:#fff;
+  box-shadow:0 0 22px rgba(139,92,246,.65);
+}
+.ws{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;color:#fff;
+  background:rgba(255,255,255,.05);border:1px solid rgba(168,85,247,.5);border-radius:16px;
+  padding:12px 14px;margin-bottom:16px;box-shadow:0 0 16px rgba(124,58,237,.2);
+}
+.ws .wst{flex:1}.ws b{font-weight:600}.ws small{display:block;color:#b9bbea;margin-top:2px}.ws .wsi{color:#c9b6ff;display:grid}
+.nav a{
+  display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:14px;color:#d7d8ff;
+  font-weight:500;margin-bottom:6px;font-size:15px;transition:background .15s;
+}
+.nav a .ni{color:#a78bfa;display:grid}
+.nav a:hover{background:rgba(255,255,255,.07)}
+.nav a.on{background:linear-gradient(90deg,#7a2cf3,#9a4dff);color:#fff;font-weight:700;box-shadow:0 0 22px rgba(139,61,255,.55)}
+.nav a.on .ni{color:#fff}
+.badge{margin-left:auto;background:var(--bad);color:#fff;border-radius:99px;font-size:11px;padding:2px 7px;font-weight:700}
+.me{
+  margin-top:auto;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(168,85,247,.5);box-shadow:0 0 16px rgba(124,58,237,.2);
+}
+.me b{font-weight:700}.me small{display:block;color:#7ee2a8;margin-top:2px}
+.me button{margin-left:auto;color:#d7d8ff;padding:6px;border-radius:10px;display:grid}
+.me button:hover{background:rgba(255,255,255,.1)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22e58a;box-shadow:0 0 8px #22e58a;margin-right:6px}
+.trow .dot{margin:0;background:#a855f7;box-shadow:0 0 8px #a855f7;width:8px;height:8px}
+.av{
+  width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#6d28ff,#a855f7);color:#fff;
+}
